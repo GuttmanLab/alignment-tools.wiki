@@ -1,4 +1,4 @@
-IntronExonSplitter accepts a BAM file of alignments and a BED file of gene annotations; categorizes the alignments as exonic, intronic or unclassifiable relative to the annotations; and outputs each alignment into one of three BAM files corresponding to its category. An example:
+IntronExonSplitter accepts a BAM file of alignments and a BED file of gene annotations; categorizes the alignments as exonic, intronic or unclassifiable relative to the annotations; and outputs each alignment into one of three BAM files corresponding to its category. An example of input and output:
 
 ![](https://github.com/GuttmanLab/alignment-tools/blob/master/images/iesplitter_example.png)
 
@@ -6,7 +6,18 @@ IntronExonSplitter is not as flexible as the bedtools suite of programs, but it 
 
 1. IntronExonSplitter considers both reads in a paired-end fragment together. Each fragment is represented as a genomic interval with internal gaps corresponding to spliced-out regions and/or the fragment insert.
 
-2. IntronExonSplitter will call a fragment as unclassifiable if two annotations provide conflicted information (typically when dealing with different gene isoforms).
+2. IntronExonSplitter will consider splice-junctions in reads.
+
+3. IntronExonSplitter will call a fragment as unclassifiable if two annotations provide conflicted information (typically when dealing with different gene isoforms).
+
+## Running on the command line
+See below for details on the different flags.
+
+    java -jar IntronExonSplitter.jar --bam /path/to/input.bam --genes /path/to/annotations.bed
+    --exons /path/to/exon/output.bam --introns /path/to/intron/output.bam --unclassified 
+    /path/to/unclassified/output.bam --exonpadding 2 --stranded
+
+IntronExonSplitter requires Java 8. Guttman Lab members, Java 8 is installed on the workstation, so you only need to worry about this if you try to run the program elsewhere. You can find a copy of IntronExonSplitter in `Software/alignment-tools`.
 
 ## Flags
 
