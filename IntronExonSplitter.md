@@ -13,6 +13,8 @@ IntronExonSplitter is not as flexible as the bedtools suite of programs, but it 
 ## Running on the command line
 See below for details on the different flags.
 
+Example invocation:
+
     java -jar IntronExonSplitter.jar --bam /path/to/input.bam --genes /path/to/annotations.bed
     --exons /path/to/exon/output.bam --introns /path/to/intron/output.bam --unclassified 
     /path/to/unclassified/output.bam --exonpadding 2 --stranded
@@ -44,4 +46,4 @@ Some gene annotations may be slightly mis-annotated, causing an obviously splice
 By default, IntronExonSplitter does not consider strandedness when calculating interval overlap. (Internally, all annotations are created with a strandedness of "BOTH", so that reads will overlap regardless of their orientation.) Set this flag to tell IntronExonSplitter to consider strandedness -- particularly if you are interested in regions where oppositely stranded annotations converge, e.g., Xist and Tsix.
 
 ### --debug
-Currently, setting this flag will cause IntronExonSplitter to output BED files containing the introns and gene bodies of the annotations as it runs. This is done to aid visually inspecting the output in IGV when debugging.
+Currently, setting this flag will cause IntronExonSplitter to output BED files containing the introns and gene bodies of the annotations as it runs. This is done to aid visually inspecting the output in IGV when debugging. These files are written to `gene_bodies.debug.bam` and `introns.debug.bam`. Currently, these paths are fixed.
