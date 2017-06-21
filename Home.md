@@ -1,0 +1,1 @@
+This repositories houses general-purpose (i.e., not specific to a single project) tools used by the Guttman Lab for manipulating alignment files or analyzing alignment data.
